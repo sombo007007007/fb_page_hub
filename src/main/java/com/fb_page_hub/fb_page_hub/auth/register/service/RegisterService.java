@@ -20,7 +20,9 @@ public interface RegisterService {
     RegisterModels RegisterById(Long id);
     
     // update an existing user's information
-    void UpdateUser(String username, 
+    void UpdateUser(
+                    Long id,
+                    String username, 
                     String email, 
                     String passwordHash, 
                     String fullName,            

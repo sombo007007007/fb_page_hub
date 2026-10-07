@@ -32,4 +32,22 @@ public class RegisterProvider {
             WHERE("id = #{registerModels}");
         }}.toString();
     }
+    public String BuildUpdateRegisterQuery() {
+        return new SQL() {{
+            UPDATE("users");
+            SET("username = #{registerModels.username}");
+            SET("email = #{registerModels.email}");
+            SET("password_hash = #{registerModels.passwordHash}");
+            SET("full_name = #{registerModels.fullName}");
+            SET("role = #{registerModels.role}");
+            SET("updated_at = CURRENT_TIMESTAMP");
+            WHERE("id = #{registerModels.id}");
+        }}.toString();
+    }
+    public String BuildDeleteRegisterQuery() {
+        return new SQL() {{
+            DELETE_FROM("users");
+            WHERE("id = #{id}");
+        }}.toString();
+    }
 }

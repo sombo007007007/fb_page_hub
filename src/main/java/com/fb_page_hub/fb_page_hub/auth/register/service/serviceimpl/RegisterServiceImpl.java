@@ -55,17 +55,50 @@ public class RegisterServiceImpl implements RegisterService {
     }
 
     @Override
-    public void UpdateUser(String username, 
+    public void UpdateUser(
+                           Long id,
+                           String username, 
                            String email, 
                            String passwordHash, 
                            String fullName, 
                            String role) {
         // Implementation code here
+        try {
+        RegisterModels registerModels = new RegisterModels();
+
+        registerModels.setId(id);
+        registerModels.setUsername(username);
+        registerModels.setEmail(email);
+        registerModels.setPasswordHash(
+            passwordEncoder.encode(passwordHash)
+        );
+        registerModels.setFullName(fullName);
+        registerModels.setRole(role);
+        registerRepository.Update(registerModels);
+
+    } catch (Exception e) {
+        throw new RuntimeException(
+            "Error updating RegisterModels object", e
+        );
+    }
     }
 
     @Override
     public void DeletedUser(Long id) {
         // Implementation code here
+        try {
+            RegisterModels existingUser = registerRepository.getRegisterById(id);
+            if (existingUser == null) {
+                throw new RuntimeException(
+                    "RegisterModels object not found for deletion"
+                );
+            }
+            registerRepository.Delete(id);
+        } catch (Exception e) {
+            throw new RuntimeException(
+                "Error deleting RegisterModels object", e
+            );
+        }
     }
 
 }

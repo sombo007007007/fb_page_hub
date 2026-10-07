@@ -7,13 +7,10 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-
-
-
 @Configuration
 public class SecurityConfig {
-    @Bean
 
+    @Bean
     public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
@@ -26,16 +23,45 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
+                // Swagger
                 .requestMatchers(
                     "/swagger-ui/**",
                     "/swagger-ui.html",
                     "/v3/api-docs/**"
                 ).permitAll()
 
-                .requestMatchers(HttpMethod.GET, 
-                    "/v1/register").permitAll()
-                .requestMatchers(HttpMethod.POST,
-                    "/v1/register").permitAll()
+                // GET all users
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/v1/register"
+                ).permitAll()
+
+                // POST create user
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/v1/register"
+                ).permitAll()
+
+                // PUT update user
+                .requestMatchers(
+                    HttpMethod.PUT,
+                    "/v1/register/{id}"
+                ).permitAll()
+
+                // DELETE user
+                .requestMatchers(
+                    HttpMethod.DELETE,
+                    "/v1/register/{id}"
+                ).permitAll()
+                // ========================= Login =========================
+                // Start Login endpoint
+                // ==========================================================
+
+
+                // ========================== End Login ==========================
+                // end Login endpoint
+
+                // Other requests
                 .anyRequest().permitAll()
             )
 
