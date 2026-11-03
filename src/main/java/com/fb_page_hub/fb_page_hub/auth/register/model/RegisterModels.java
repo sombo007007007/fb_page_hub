@@ -22,7 +22,6 @@ public class RegisterModels {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     public static RegisterModels findByUsername(String username2) {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'findByUsername'");
     }
 }
