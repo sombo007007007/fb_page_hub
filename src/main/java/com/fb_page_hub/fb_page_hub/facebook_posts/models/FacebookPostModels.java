@@ -1,5 +1,6 @@
 package com.fb_page_hub.fb_page_hub.facebook_posts.models;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import jakarta.validation.constraints.NotBlank;
@@ -23,9 +24,9 @@ public class FacebookPostModels {
     @NotBlank (message = "Media Url is required")
     private String mediaUrl;
     @NotBlank (message = "Published At is required")
-    private String publishedAt;
+    private LocalDate publishedAt;
     @NotBlank (message = "Created By is required")
-    private String createdBy;
+    private Long createdBy;
     @NotBlank (message = "Status is required")
     private Boolean status;
     private LocalDateTime createdAt;

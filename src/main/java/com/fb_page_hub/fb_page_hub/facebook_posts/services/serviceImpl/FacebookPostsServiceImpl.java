@@ -1,10 +1,10 @@
 package com.fb_page_hub.fb_page_hub.facebook_posts.services.serviceImpl;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.fb_page_hub.fb_page_hub.facebook_pages.repository.FacebookPageRepository;
 import com.fb_page_hub.fb_page_hub.facebook_posts.models.FacebookPostModels;
 import com.fb_page_hub.fb_page_hub.facebook_posts.repository.FacebookPostsRepository;
 import com.fb_page_hub.fb_page_hub.facebook_posts.services.FacebookPostsServices;
@@ -37,10 +37,24 @@ public class FacebookPostsServiceImpl implements FacebookPostsServices {
         String message, 
         String mediaType, 
         String mediaUrl,
-        String publishedAt, 
-        String createdBy, 
+        LocalDate publishedAt, 
+        Long createdBy, 
         Boolean status) {
         // TODO Auto-generated method stub
+        try {
+            FacebookPostModels facebookPost = new FacebookPostModels();
+            facebookPost.setPageId(pageId);
+            facebookPost.setFacebookPostId(facebookPostId);
+            facebookPost.setMessage(message);
+            facebookPost.setMediaType(mediaType);
+            facebookPost.setMediaUrl(mediaUrl);
+            facebookPost.setPublishedAt(publishedAt);
+            facebookPost.setCreatedBy(createdBy);
+            facebookPost.setStatus(status);
+            facebookPostsRepository.createFacebookPosts(facebookPost);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         
     }
 
@@ -48,20 +62,48 @@ public class FacebookPostsServiceImpl implements FacebookPostsServices {
     @Override
     public FacebookPostModels editFacebookPosts(Long id) {
         // TODO Auto-generated method stub
-        return null;
+        return facebookPostsRepository.editFacebookPosts(id);
     }
 
     // ==========Update Facebook Posts====================
     @Override
-    public void updateFacebookPosts(Long id, Long pageId, Long facebookPostId, String message, String mediaType,
-            String mediaUrl, String publishedAt, String createdBy, Boolean status) {
+    public void updateFacebookPosts(
+        Long id, 
+        Long pageId, 
+        Long facebookPostId, 
+        String message, 
+        String mediaType,
+        String mediaUrl, 
+        LocalDate publishedAt, 
+        String createdBy, 
+        Boolean status) {
         // TODO Auto-generated method stub
+        try {
+            FacebookPostModels facebookPost = new FacebookPostModels();
+            facebookPost.setId(id);
+            facebookPost.setPageId(pageId);
+            facebookPost.setFacebookPostId(facebookPostId);
+            facebookPost.setMessage(message);
+            facebookPost.setMediaType(mediaType);
+            facebookPost.setMediaUrl(mediaUrl);
+            facebookPost.setPublishedAt(publishedAt);
+            facebookPost.setCreatedBy(Long.parseLong(createdBy));
+            facebookPost.setStatus(status);
+            facebookPostsRepository.updateFacebookPosts(facebookPost);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         
     }
     // =========Delete Facebook Posts====================
     @Override
     public void deleteFacebookPosts(Long id) {
         // TODO Auto-generated method stub
+        try {
+            facebookPostsRepository.deleteFacebookPosts(id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         
     }
 

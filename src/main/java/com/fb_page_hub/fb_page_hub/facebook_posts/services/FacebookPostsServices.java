@@ -1,5 +1,6 @@
 package com.fb_page_hub.fb_page_hub.facebook_posts.services;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.fb_page_hub.fb_page_hub.facebook_posts.models.FacebookPostModels;
@@ -19,8 +20,8 @@ public interface FacebookPostsServices {
         String message,
         String mediaType,
         String mediaUrl,
-        String publishedAt,
-        String createdBy,
+        LocalDate publishedAt,
+        Long createdBy,
         Boolean status
     );
 
@@ -35,14 +36,13 @@ public interface FacebookPostsServices {
         String message,
         String mediaType,
         String mediaUrl,
-        String publishedAt,
+        LocalDate publishedAt,
         String createdBy,
         Boolean status
     );
 
     // ============Delete Facebook Posts====================
     void deleteFacebookPosts(Long id);
-
     // ===============================
     // Facebook Posts Services ends here
     // ===============================
