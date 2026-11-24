@@ -25,7 +25,7 @@ public interface ScheduledPostsRepository {
 
     // =============Create Scheduled Post================
     @SelectProvider (type =ScheduledPostRepositoryProvider.class, method = "CreateScheduledPost")
-    void CreateScheduledPost(@Param ("CSP") ScheduledPostsModels scheduledPost);
+    int CreateScheduledPost(@Param ("CSP") ScheduledPostsModels scheduledPost);
 
     // =============Edit Scheduled Post================
     @SelectProvider (type =ScheduledPostRepositoryProvider.class, method = "getScheduledPostById")
@@ -33,7 +33,7 @@ public interface ScheduledPostsRepository {
 
     // =============Update Scheduled Post================
     @UpdateProvider (type =ScheduledPostRepositoryProvider.class, method = "updateScheduledPost")
-    void updateScheduledPost(@Param ("USP") ScheduledPostsModels scheduledPost);
+    int updateScheduledPost(@Param ("USP") ScheduledPostsModels scheduledPost);
 
     // =============Delete Scheduled Post================
     @DeleteProvider (type =ScheduledPostRepositoryProvider.class, method = "deleteScheduledPost")

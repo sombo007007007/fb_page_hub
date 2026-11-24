@@ -12,6 +12,7 @@ public interface ScheduledPostsService {
     // Service start
     // ================================
 
+
     // ==============Insert Scheduled Post================
     List<ScheduledPostsModels> getAllScheduledPosts();
 
@@ -23,6 +24,7 @@ public interface ScheduledPostsService {
         String message,
         String mediaUrl,
         LocalDate scheduledAt,
+        LocalDate publishedAt,
         Boolean status,
         String errorMessage);
     
@@ -38,12 +40,12 @@ public interface ScheduledPostsService {
         String message,
         String mediaUrl,
         LocalDate scheduledAt,
+        LocalDate publishedAt,
         Boolean status,
         String errorMessage);
 
     //=============Delete Scheduled Post================
     void deleteScheduledPostById(Long id);
-
     // ================================
     // Service End
     // ================================
