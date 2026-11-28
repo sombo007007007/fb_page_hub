@@ -26,7 +26,7 @@ List<FacebookPageUsers> SeletedData();
 
 // ============== Create FacebookPageUsersRepository =================
 @InsertProvider (type = FacebookPageUsersProvider.class, method = "BuildInsertFacebookPageUsersProvider")
-void CreateFBPU(@Param ("CFBPU") FacebookPageUsers facebookPageUsers);
+int CreateFBPU(@Param ("CFBPU") FacebookPageUsers facebookPageUsers);
 
 // ============== Edit FacebookPageUsersRepository =====================
 @SelectProvider (type = FacebookPageUsersProvider.class, method = "BuildEditFacebookPageUsersProvider")
@@ -34,7 +34,7 @@ FacebookPageUsers GetFBPUById(@Param ("id") Long id);
 
 // ============== Update FacebookPageUsersRepository =================
 @UpdateProvider (type = FacebookPageUsersProvider.class, method = "BuildUpdateFacebookPageUserProvider")
-void UpdateFBPU(@Param ("UFBPU") FacebookPageUsers facebookPageUsers);
+int UpdateFBPU(@Param ("UFBPU") FacebookPageUsers facebookPageUsers);
 
 // ============= Deleted FacebookPageUsersRepository =================
 @DeleteProvider (type = FacebookPageUsersProvider.class, method = "BuildDeletedFacebookPageUserProvider")
